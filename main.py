@@ -9,6 +9,11 @@ import os
 
 ENTRY = "fix: production broke Monday morning because the autoscaler took the weekend off too"
 
+# Gate: /output/entry.txt must be UTF-8 text of 1 to 200 characters,
+# not only white space, and a single sentence.
+assert 1 <= len(ENTRY) <= 200, "entry out of the 1-200 character gate"
+assert ENTRY.strip() and "\n" not in ENTRY, "entry must be one non-blank line"
+
 
 def main() -> None:
     os.makedirs("/output", exist_ok=True)
